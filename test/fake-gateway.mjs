@@ -59,7 +59,7 @@ const FRAMES = [
 
 const MODELS = [
   // The router, as GET /models lists it: first, tier "router", no price.
-  { id: 'auto', label: 'Nex 1', object: 'model', owned_by: 'lobstack', tier: 'router', context_window: 200000, price_per_mtok: null, managed: true, routes_to: 3 },
+  { id: 'auto', label: 'Auto', object: 'model', owned_by: 'lobstack', tier: 'router', context_window: 200000, price_per_mtok: null, managed: true, routes_to: 3 },
   { id: 'claude-haiku-4-5', label: 'Claude Haiku 4.5', object: 'model', owned_by: 'anthropic', tier: 'small', context_window: 200000, price_per_mtok: { input: 1, output: 5 }, managed: true },
   { id: 'claude-opus-5', label: 'Claude Opus 5', object: 'model', owned_by: 'anthropic', tier: 'flagship', context_window: 1000000, price_per_mtok: { input: 5, output: 25 }, managed: true },
   { id: 'gpt-5.6', label: 'GPT-5.6 Sol', object: 'model', owned_by: 'openai', tier: 'flagship', context_window: 1050000, price_per_mtok: { input: 4, output: 20 }, managed: true },

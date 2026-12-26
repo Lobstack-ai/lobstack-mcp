@@ -105,7 +105,7 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
     {
       title: "Preview routing and cost (free, no key)",
       description:
-        "Estimate which model the Lobstack router (Nex 1) would serve a prompt with, and what it would cost, WITHOUT " +
+        "Estimate which model the Lobstack router would serve a prompt with, and what it would cost, WITHOUT " +
         "running it. Free: runs no inference, writes nothing, and needs NO API key. Use it BEFORE lobstack_chat to check " +
         "the cost or the chosen model, to compare against a named model (requested_model), or to demonstrate routing on " +
         "a machine with no key. Use lobstack_models instead to list every model and price; use lobstack_chat to actually " +
@@ -130,7 +130,7 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
         "USD per million input and output tokens. Read-only and free; works without a key on www.lobstack.ai. Use it " +
         "when you need a valid `model` id for lobstack_chat or lobstack_embeddings, or a per-token price. Use " +
         "lobstack_route_preview instead to learn which model a specific prompt would get and what it would cost; use " +
-        "lobstack_spend for money already spent. The first row is `auto` (Nex 1, the router): its price is null because " +
+        "lobstack_spend for money already spent. The first row is `auto` (the router): its price is null because " +
         "it costs whatever model it routes to. Any other null price means the registry cannot price that model — not " +
         "that it is free. Filter with type, tier and provider.",
       inputSchema: modelsInput,
@@ -150,7 +150,7 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
         "idempotent, so a repeat is billed again. Requires LOBSTACK_API_KEY with the inference scope. " +
         "Before calling it, use lobstack_route_preview with the same prompt to see the model and estimated cost for free, " +
         "and lobstack_models if you need a model id. Use lobstack_embeddings for vectors and lobstack_web_search for " +
-        'web results instead. With model "auto" (default), Nex 1 picks the cheapest model that can handle the prompt. ' +
+        'web results instead. With model "auto" (default), the router picks the cheapest model that can handle the prompt. ' +
         "Output: text (the reply), model.served (who answered), usage (tokens), receipt.cost_usd (USD charged; null " +
         'means unpriced, never free), receipt.savings (label "saved" only when you named a model and got a cheaper one; ' +
         '"vs ceiling" is a comparison against the priciest model your plan allows, not a saving), quota (allowance left), ' +
