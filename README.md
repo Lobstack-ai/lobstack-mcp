@@ -1,8 +1,10 @@
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://www.lobstack.ai/brand/lobstack-mark-light-128.png">
-    <img src="https://www.lobstack.ai/brand/lobstack-mark-128.png" alt="Lobstack" width="44">
-  </picture>
+<p align="center">
+  <a href="https://www.lobstack.ai/api-platform">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Lobstack-ai/lobstack-mcp/main/docs/banner-light.png">
+      <img src="https://raw.githubusercontent.com/Lobstack-ai/lobstack-mcp/main/docs/banner-dark.png" alt="Lobstack MCP server. Your agent can check the price before the call." width="900">
+    </picture>
+  </a>
 </p>
 
 # lobstack-mcp
@@ -166,7 +168,7 @@ tokens.
 | `tier` | `router` \| `nano` \| `small` \| `standard` \| `premium` \| `flagship` | Chat models only. |
 | `provider` | `anthropic` \| `openai` \| `google` \| `xai` \| `lobstack` | `lobstack` is the `auto` row. |
 
-**The first entry is `auto`, which is Nex 1, the router.** It carries
+**The first entry is `auto`, the router.** It carries
 `tier: "router"` and a null price on purpose: its cost is whichever model it
 picks. It is not counted in `unpriced_count`. Every other null price is a gap:
 the registry cannot price that model, and it renders as `—`, not as free.
@@ -182,7 +184,7 @@ Sends a prompt or a conversation and returns the reply plus the receipt.
 | --- | --- | --- |
 | `prompt` | string | A single user message. Use this **or** `messages`. |
 | `messages` | array | `{ role, content }`, oldest first, role `system`/`user`/`assistant`. Use this **or** `prompt`. |
-| `model` | string | Default `auto`, which is **Nex 1**, the router. Any chat id from `lobstack_models`. |
+| `model` | string | Default `auto`, the router. Any chat id from `lobstack_models`. |
 | `system` | string | Sent first, ahead of the conversation. |
 | `max_tokens` | integer 1 to 200000 | Default 4096 (8192 for OpenAI GPT-5 and o-series models). Caps the worst-case cost. |
 | `temperature` | number 0 to 2 | Not sent unless set. Some models do not accept it; `dropped_params` says when it was dropped. |
