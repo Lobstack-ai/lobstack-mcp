@@ -55,7 +55,7 @@ export const chatInput = {
     .optional()
     .describe(
       'Chat model id from lobstack_models, e.g. "claude-sonnet-5-5", "gpt-6-sol", "gemini-3.1-pro" or "grok-4.7". ' +
-        'Default "auto": Nex 1, the router, scores the prompt and serves the cheapest model that can handle it, and the ' +
+        'Default "auto": the router scores the prompt and serves the cheapest model that can handle it, and the ' +
         "receipt names which. Naming a model may still be routed to a cheaper one; the receipt then reports a like-for-like " +
         "saving. Embedding model ids are refused here; use lobstack_embeddings.",
     ),

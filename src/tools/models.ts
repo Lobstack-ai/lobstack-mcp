@@ -35,7 +35,7 @@ export const modelsInput = {
     .optional()
     .describe(
       'Only chat models in this capability tier, cheapest to most capable: "nano", "small", "standard", "premium", ' +
-        '"flagship". "router" is the single `auto` entry (Nex 1), which has no price of its own. Embedding models have no tier.',
+        '"flagship". "router" is the single `auto` entry, which has no price of its own. Embedding models have no tier.',
     ),
   provider: z
     .enum(PROVIDERS)
@@ -131,7 +131,7 @@ export async function runModels(
     const footer = [
       "",
       `${rows.length} model${rows.length === 1 ? "" : "s"}${rows.length !== all.length ? ` of ${all.length}` : ""}. ` +
-        'Send model "auto" to lobstack_chat and Nex 1, the router, picks one and the receipt names it. ' +
+        'Send model "auto" to lobstack_chat and the router picks one and the receipt names it. ' +
         "Prices are USD per million tokens; embedding rows are for lobstack_embeddings.",
       unpriced ? `${unpriced} of them carry no price in the registry; they are shown as — and are not free.` : null,
       baseNote(cfg),
