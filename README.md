@@ -147,14 +147,14 @@ Rate-limited to ten a minute per IP address.
 | --- | --- | --- |
 | `prompt` | string, required | The prompt you are about to send. 1 to 8000 characters. Scored, never sent to a model. |
 | `requested_model` | string | A chat model id to compare against. Default `auto`. An unknown id is a 400. |
-| `plan_tier` | enum | `free`, `byok`, `developer`, `studio`, `scale`, `appsumo_1`..`3`, or the legacy `starter`, `pro`, `performance`, `enterprise`. Default `pro`. Sets the ceiling the router may reach. |
+| `plan_tier` | enum | `free`, `byok`, `developer`, `studio`, `scale`, `appsumo_1`..`3`, or the legacy `starter`, `pro`, `performance`, `enterprise`. Default `pro`. Sets the ceiling Astacor may reach. |
 | `expected_output_tokens` | integer 1 to 200000 | Default half the prompt's estimated tokens, at least 64. |
 | `conversation_length` | integer ≥ 0 | Messages already in the conversation. Default 0. |
 
 Token counts are estimates, roughly four characters per token. The billed
 figure always comes from the provider's own usage block on the real request,
 and the tool says so in every answer. A `baseline` is returned only when you
-named a model and the router moved away from it; on `auto` it is `null`.
+named a model and Astacor moved away from it; on `auto` it is `null`.
 
 ### `lobstack_models`
 
@@ -168,7 +168,7 @@ tokens.
 | `tier` | `router` \| `nano` \| `small` \| `standard` \| `premium` \| `flagship` | Chat models only. |
 | `provider` | `anthropic` \| `openai` \| `google` \| `xai` \| `lobstack` | `lobstack` is the `auto` row. |
 
-**The first entry is `auto`, the router.** It carries
+**The first entry is `auto`, which is Astacor, the automatic choice.** It carries
 `tier: "router"` and a null price on purpose: its cost is whichever model it
 picks. It is not counted in `unpriced_count`. Every other null price is a gap:
 the registry cannot price that model, and it renders as `—`, not as free.
@@ -184,7 +184,7 @@ Sends a prompt or a conversation and returns the reply plus the receipt.
 | --- | --- | --- |
 | `prompt` | string | A single user message. Use this **or** `messages`. |
 | `messages` | array | `{ role, content }`, oldest first, role `system`/`user`/`assistant`. Use this **or** `prompt`. |
-| `model` | string | Default `auto`, the router. Any chat id from `lobstack_models`. |
+| `model` | string | Default `auto`, where Astacor picks. Any chat id from `lobstack_models`. |
 | `system` | string | Sent first, ahead of the conversation. |
 | `max_tokens` | integer 1 to 200000 | Default 4096 (8192 for OpenAI GPT-5 and o-series models). Caps the worst-case cost. |
 | `temperature` | number 0 to 2 | Not sent unless set. Some models do not accept it; `dropped_params` says when it was dropped. |

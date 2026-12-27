@@ -70,7 +70,7 @@ which model served it and what it cost.
 
 How to use these tools:
 - Before a lobstack_chat call that matters for cost, call lobstack_route_preview with the same
-  prompt. It is free, needs no API key, and returns the model the router would serve and the
+  prompt. It is free, needs no API key, and returns the model Astacor would serve and the
   estimated USD cost.
 - lobstack_models lists valid model ids and per-million-token prices. Call it when you need an id
   or a price, not before every chat.
@@ -110,7 +110,7 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
         "the cost or the chosen model, to compare against a named model (requested_model), or to demonstrate routing on " +
         "a machine with no key. Use lobstack_models instead to list every model and price; use lobstack_chat to actually " +
         "get an answer. Output: served_model (the id to pin in lobstack_chat if you want it), tier and reason, " +
-        "estimated_cost_usd (null = unpriceable, not free), and baseline (only when you named a model and the router " +
+        "estimated_cost_usd (null = unpriceable, not free), and baseline (only when you named a model and Astacor " +
         "would serve a cheaper one: that model's cost and the saving). Token counts are ~4 characters per token " +
         "estimates; the bill comes from the real call's usage. Rate-limited to ten previews a minute per IP address.",
       inputSchema: routePreviewInput,
@@ -130,7 +130,7 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
         "USD per million input and output tokens. Read-only and free; works without a key on www.lobstack.ai. Use it " +
         "when you need a valid `model` id for lobstack_chat or lobstack_embeddings, or a per-token price. Use " +
         "lobstack_route_preview instead to learn which model a specific prompt would get and what it would cost; use " +
-        "lobstack_spend for money already spent. The first row is `auto` (the router): its price is null because " +
+        "lobstack_spend for money already spent. The first row is `auto` (Astacor, the automatic choice): its price is null because " +
         "it costs whatever model it routes to. Any other null price means the registry cannot price that model — not " +
         "that it is free. Filter with type, tier and provider.",
       inputSchema: modelsInput,
@@ -150,7 +150,7 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
         "idempotent, so a repeat is billed again. Requires LOBSTACK_API_KEY with the inference scope. " +
         "Before calling it, use lobstack_route_preview with the same prompt to see the model and estimated cost for free, " +
         "and lobstack_models if you need a model id. Use lobstack_embeddings for vectors and lobstack_web_search for " +
-        'web results instead. With model "auto" (default), the router picks the cheapest model that can handle the prompt. ' +
+        'web results instead. With model "auto" (default), Astacor picks the cheapest model that can handle the prompt. ' +
         "Output: text (the reply), model.served (who answered), usage (tokens), receipt.cost_usd (USD charged; null " +
         'means unpriced, never free), receipt.savings (label "saved" only when you named a model and got a cheaper one; ' +
         '"vs ceiling" is a comparison against the priciest model your plan allows, not a saving), quota (allowance left), ' +

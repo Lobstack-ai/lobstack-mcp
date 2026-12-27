@@ -55,22 +55,22 @@ export const routePreviewInput = {
     .min(1)
     .max(8000)
     .describe(
-      "The exact prompt you are about to send to lobstack_chat, 1–8000 characters. Scored by the router's complexity " +
+      "The exact prompt you are about to send to lobstack_chat, 1–8000 characters. Scored by Astacor's complexity " +
         "heuristic; never sent to a model and never stored.",
     ),
   requested_model: z
     .string()
     .optional()
     .describe(
-      'A chat model id from lobstack_models to compare against, e.g. "claude-opus-5-5". Default "auto" (let the router ' +
-        "choose; no baseline is reported). When you name a model and the router would serve a cheaper one, `baseline` " +
+      'A chat model id from lobstack_models to compare against, e.g. "claude-opus-5-5". Default "auto" (let Astacor ' +
+        "choose; no baseline is reported). When you name a model and Astacor would serve a cheaper one, `baseline` " +
         "shows that model's estimated cost and the difference. An unknown id is a 400.",
     ),
   plan_tier: z
     .enum(PLAN_TIERS)
     .optional()
     .describe(
-      'Plan id whose ceiling bounds which tiers the router may reach, e.g. "free", "developer", "studio", "scale". ' +
+      'Plan id whose ceiling bounds which tiers Astacor may reach, e.g. "free", "developer", "studio", "scale". ' +
         'Default "pro". Use the plan the real key is on, or the preview can name a model the key cannot get.',
     ),
   expected_output_tokens: z
@@ -97,9 +97,9 @@ export const routePreviewOutput = {
   served_label: z.string().nullable(),
   provider: z.string().nullable(),
   tier: z.string().nullable(),
-  complexity: z.number().nullable().describe("The router's complexity score for the prompt; higher reaches higher tiers."),
-  routed: z.boolean().nullable().describe("True when the router would serve something other than what was requested."),
-  reason: z.string().nullable().describe("The router's one-line reason for the tier it chose."),
+  complexity: z.number().nullable().describe("Astacor's complexity score for the prompt; higher reaches higher tiers."),
+  routed: z.boolean().nullable().describe("True when Astacor would serve something other than what was requested."),
+  reason: z.string().nullable().describe("Astacor's one-line reason for the tier it chose."),
   estimated_cost_usd: z.number().nullable().describe("Null when the registry cannot price the model."),
   estimated_cost_display: z.string(),
   token_estimate: z
@@ -114,7 +114,7 @@ export const routePreviewOutput = {
       saving_usd: z.number().nullable(),
     })
     .nullable()
-    .describe('Only present when a model was named and the router moved away from it — the "named" case.'),
+    .describe('Only present when a model was named and Astacor moved away from it — the "named" case.'),
   managed_key_configured: z
     .boolean()
     .nullable()

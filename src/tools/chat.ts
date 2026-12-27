@@ -55,7 +55,7 @@ export const chatInput = {
     .optional()
     .describe(
       'Chat model id from lobstack_models, e.g. "claude-sonnet-5-5", "gpt-6-sol", "gemini-3.1-pro" or "grok-4.7". ' +
-        'Default "auto": the router scores the prompt and serves the cheapest model that can handle it, and the ' +
+        'Default "auto": Astacor scores the prompt and serves the cheapest model that can handle it, and the ' +
         "receipt names which. Naming a model may still be routed to a cheaper one; the receipt then reports a like-for-like " +
         "saving. Embedding model ids are refused here; use lobstack_embeddings.",
     ),
@@ -88,7 +88,7 @@ export const chatInput = {
 export const chatOutput = {
   text: z.string().describe("The assistant's reply."),
   model: z.object({
-    requested: z.string().nullable().describe('What was asked for; "auto" when the router chose.'),
+    requested: z.string().nullable().describe('What was asked for; "auto" when Astacor chose.'),
     served: z.string().nullable().describe("The model that actually answered. Quote this, not `requested`."),
     routed: z.boolean().nullable().describe("True when the served model differs from the one requested."),
   }),
