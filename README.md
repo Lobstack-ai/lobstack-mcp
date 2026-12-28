@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.lobstack.ai/api-platform">
+  <a href="https://www.lobstack.ai/api">
     <picture>
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Lobstack-ai/lobstack-mcp/main/docs/banner-light.png">
       <img src="https://raw.githubusercontent.com/Lobstack-ai/lobstack-mcp/main/docs/banner-dark.png" alt="Lobstack MCP server. Your agent can check the price before the call." width="900">
@@ -440,5 +440,5 @@ MIT
 
 - [lobstack.ai](https://www.lobstack.ai)
 - [MCP docs](https://www.lobstack.ai/docs/mcp) · [API docs](https://www.lobstack.ai/docs/gateway) · [Docs](https://www.lobstack.ai/docs)
-- [Get a key](https://www.lobstack.ai/start): $5 of credit to start, no card and no monthly plan needed
-- [Download the Lobstack app](https://www.lobstack.ai/download)
+- [Get a key](https://www.lobstack.ai/start): API calls come with the Team plan
+- [Download LobstackOS](https://www.lobstack.ai/download)
